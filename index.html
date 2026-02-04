@@ -1,18 +1,194 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Fitness and Diet Website</title>
+    <meta charset="UTF-8">
+    <title>Fitness & Nutrition Quick Guide</title>
+
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: #0a2540;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            animation: slideInTop 1s ease-out;
+        }
+
+        header h1 { margin: 0; font-size: 2em; }
+        header p { font-size: 1em; margin-top: 8px; }
+
+        nav {
+            background-color: #102a43;
+            padding: 10px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover { color: #ffd700; }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            padding: 15px;
+        }
+
+        section {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 7px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(15px);
+            animation: fadeUp 1s forwards;
+        }
+
+        section:nth-child(odd) { animation-delay: 0.2s; }
+        section:nth-child(even) { animation-delay: 0.4s; }
+
+        h2 { color: #0a2540; border-bottom: 2px solid #e0e6ed; padding-bottom: 5px; font-size: 1.3em; }
+        ul { line-height: 1.6; padding-left: 20px; }
+
+        .highlight {
+            background-color: #e6f0ff;
+            border-left: 5px solid #0a2540;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .highlight i { margin-right: 8px; color: #0a2540; }
+
+        .fact {
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            color: #0a2540;
+            font-size: 0.95em;
+        }
+
+        .fact span {
+            visibility: hidden;
+            width: 180px;
+            background-color: #ffd700;
+            color: #102a43;
+            text-align: center;
+            border-radius: 6px;
+            padding: 6px;
+            position: absolute;
+            z-index: 1;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .fact:hover span {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        footer {
+            background-color: #0a2540;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        @keyframes slideInTop {
+            from { transform: translateY(-40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
+
 <body>
 
-<h1>Fitness and Diet Plans</h1>
-<p>Welcome to my school project website about fitness and healthy eating.</p>
+<header>
+    <h1>Fitness & Nutrition Quick Guide</h1>
+    <p>Easy tips for a healthy lifestyle — under 5 minutes!</p>
+</header>
 
-<h2>Workout Plans</h2>
-<p>Regular exercise keeps our body healthy and active.</p>
+<nav>
+    <a href="#workouts">Workouts</a>
+    <a href="#diet">Diet</a>
+    <a href="#tips">Tips</a>
+</nav>
 
-<h2>Diet Plans</h2>
-<p>A balanced diet provides energy and nutrients.</p>
+<div class="container">
+
+    <!-- WORKOUT SECTION -->
+    <section id="workouts">
+        <h2>Workout Plan</h2>
+        <div class="highlight"><i class="fas fa-dumbbell"></i>20–25 minutes a day is enough!</div>
+        <ul>
+            <li>Squats – 3 × 12 <span class="fact">Strengthens legs and core!</span></li>
+            <li>Push-ups – 3 × 10 <span class="fact">Works chest and arms!</span></li>
+            <li>Plank – 30 sec × 2 <span class="fact">Improves posture!</span></li>
+            <li>Jumping jacks – 2 min <span class="fact">Good warm-up and cardio!</span></li>
+        </ul>
+    </section>
+
+    <!-- DIET SECTION -->
+    <section id="diet">
+        <h2>Diet Plan</h2>
+        <div class="highlight"><i class="fas fa-apple-alt"></i>Nutrition is 70% of your results.</div>
+        <ul>
+            <li><strong>Breakfast:</strong> Eggs + toast + fruit <span class="fact">Gives energy to start your day!</span></li>
+            <li><strong>Lunch:</strong> Rice/chapati + veggies + protein <span class="fact">Keeps you focused!</span></li>
+            <li><strong>Snack:</strong> Yogurt or nuts <span class="fact">Healthy mid-day boost!</span></li>
+            <li><strong>Dinner:</strong> Light meal + veggies + protein <span class="fact">Helps your body recover!</span></li>
+        </ul>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section id="tips">
+        <h2>Smart Lifestyle Tips</h2>
+        <div class="highlight"><i class="fas fa-lightbulb"></i>Small habits = big results!</div>
+        <ul>
+            <li>Exercise at same time daily <span class="fact">Makes it easier to stick to!</span></li>
+            <li>Sleep 7–8 hours <span class="fact">Helps your brain and body recover!</span></li>
+            <li>Drink water regularly <span class="fact">Keeps you alert and healthy!</span></li>
+            <li>Mix cardio + strength weekly <span class="fact">Keeps your body balanced!</span></li>
+        </ul>
+    </section>
+
+</div>
+
+<footer>
+    <p>Created by Jayden Fox | Class Mrs. Hay's 1st period</p>
+</footer>
 
 </body>
 </html>
